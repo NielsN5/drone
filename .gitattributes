@@ -1,0 +1,10 @@
+* text=auto
+
+# CAD, mesh and slicer files: store byte for byte, no line-ending conversion, no text diffs
+*.step binary
+*.stl  binary
+*.dxf  binary
+*.f3d  binary
+*.3mf  binary
+*.npz  binary
+*.png  binary

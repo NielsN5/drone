@@ -1,0 +1,25 @@
+# FEA field data: large, regenerate with analysis/fea_arm.py (see analysis/README.md)
+analysis/fields/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# slicer and CAD temporary files
+*.gcode
+*.bgcode
+*.3mf.bak
+~*.f3d
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+~$*
+.vscode/
+.idea/
