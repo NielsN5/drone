@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/6dfedc7e-07e1-4577-b737-1140594eed0a
-
 # Drone
 
 **Same parts, stiffer arms: a small quadcopter frame, redesigned with topology optimisation and FEA for FDM
@@ -107,24 +103,24 @@ Method, all four iterations, the lateral and torsion images and the limitations:
 
 <table>
   <tr>
-    <td width="45%" valign="top" align="center">
+    <td width="62%" valign="top" align="center">
       <img src="docs/images/build/drone-bench.jpg" alt="The assembled frame on the bench, props off, connected over USB-C" width="100%">
     </td>
-    <td width="27%" valign="top" align="center">
-      <a href="docs/videos/betaflight-attitude.mp4"><img src="docs/images/build/betaflight-attitude.gif" alt="Betaflight Configurator: the 3D model follows the drone as it is tilted by hand" width="100%"></a>
-    </td>
-    <td width="27%" valign="top" align="center">
-      <a href="docs/videos/flight-test.mp4"><img src="docs/images/build/flight-test-thumb.jpg" alt="Flight test in the park (video)" width="100%"></a>
+    <td width="38%" valign="top" align="center">
+      <img src="docs/images/build/betaflight-attitude.gif" alt="Betaflight Configurator: the 3D model follows the drone as it is tilted by hand" width="100%">
     </td>
   </tr>
   <tr>
     <td valign="top"><em>Assembled on the bench: props off, flight controller connected over USB-C for the set-up.</em></td>
     <td valign="top"><em>Betaflight: the 3D model follows the frame as it is tilted by hand.</em></td>
-    <td valign="top"><em>Flight test in the park (▶ video, 7 s).</em></td>
   </tr>
 </table>
 
 Set-up steps: [docs/betaflight-setup.md](docs/betaflight-setup.md).
+
+**Flight test in the park:**
+
+https://github.com/user-attachments/assets/6dfedc7e-07e1-4577-b737-1140594eed0a
 
 ## System overview
 
@@ -191,7 +187,7 @@ docs/
   assembly.md        build order
   betaflight-setup.md  board alignment, accelerometer, motors, receiver
   images/            renders, FEA and topology images, photos of the build
-  videos/            Betaflight check and flight test
+  videos/            Betaflight check and flight test (MP4)
 analysis/
   fea_arm.py, plot_fea.py, summary.py   FEA pipeline and reports
   topology/          support-free topology optimisation
