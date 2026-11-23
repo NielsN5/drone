@@ -18,16 +18,21 @@ an arm that prints on any FDM printer in PETG without supports.
 - **32–35 % lower peak stress** under the vertical and lateral loads (about the same in torsion).
 - Every bought part fits unchanged.
 
-<p align="center"><img src="docs/images/drone-v4-iso.png" alt="The v4 frame in Fusion 360: two plates, four topology-optimised arms and standoffs" width="720"></p>
+<p align="center">
+  <img src="docs/images/build/drone-built.jpg" alt="The built drone with printed arms, props and battery" height="300">
+  &nbsp;
+  <img src="docs/images/drone-v4-iso.png" alt="The v4 frame in Fusion 360: two plates, four topology-optimised arms and standoffs" height="300">
+</p>
 
-<p align="center"><em>The v4 frame in Fusion 360: laser-cut bottom and top plate, four printed arms with an X node and
-two windows, M2 standoffs.</em></p>
+<p align="center"><em>Left: the built drone with props and battery. Right: the v4 frame in Fusion 360: laser-cut bottom and top
+plate, four printed arms with an X node and two windows, M2 standoffs.</em></p>
 
 ## Contents
 
 - [Highlights](#highlights)
 - [From the original arm to v4](#from-the-original-arm-to-v4)
 - [Results](#results)
+- [Built and tested](#built-and-tested)
 - [System overview](#system-overview)
 - [Specifications](#specifications)
 - [Build your own](#build-your-own)
@@ -94,6 +99,29 @@ FEA in PETG, with the same loads on every arm at the motor seat: 5 N vertical (t
 
 Method, all four iterations, the lateral and torsion images and the limitations: [docs/fea.md](docs/fea.md).
 
+## Built and tested
+
+<table>
+  <tr>
+    <td width="45%" valign="top" align="center">
+      <img src="docs/images/build/drone-bench.jpg" alt="The assembled frame on the bench, props off, connected over USB-C" width="100%">
+    </td>
+    <td width="27%" valign="top" align="center">
+      <a href="docs/videos/betaflight-attitude.mp4"><img src="docs/images/build/betaflight-attitude.gif" alt="Betaflight Configurator: the 3D model follows the drone as it is tilted by hand" width="100%"></a>
+    </td>
+    <td width="27%" valign="top" align="center">
+      <a href="docs/videos/flight-test.mp4"><img src="docs/images/build/flight-test-thumb.jpg" alt="Flight test in the park (video)" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top"><em>Assembled on the bench: props off, flight controller connected over USB-C for the set-up.</em></td>
+    <td valign="top"><em>Betaflight: the 3D model follows the frame as it is tilted by hand.</em></td>
+    <td valign="top"><em>Flight test in the park (▶ video, 7 s).</em></td>
+  </tr>
+</table>
+
+Set-up steps: [docs/betaflight-setup.md](docs/betaflight-setup.md).
+
 ## System overview
 
 ```mermaid
@@ -158,7 +186,8 @@ docs/
   fea.md             FEA method, results of all iterations, limitations
   assembly.md        build order
   betaflight-setup.md  board alignment, accelerometer, motors, receiver
-  images/            renders, FEA and topology images
+  images/            renders, FEA and topology images, photos of the build
+  videos/            Betaflight check and flight test
 analysis/
   fea_arm.py, plot_fea.py, summary.py   FEA pipeline and reports
   topology/          support-free topology optimisation
