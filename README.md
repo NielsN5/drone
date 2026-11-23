@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/6dfedc7e-07e1-4577-b737-1140594eed0a
+
 # Drone
 
 **Same parts, stiffer arms: a small quadcopter frame, redesigned with topology optimisation and FEA for FDM
