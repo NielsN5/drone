@@ -19,7 +19,8 @@ analysis/
 
 ## Set-up
 
-Python 3.12. `pypardiso` uses Intel MKL and runs on x86-64 only (Windows, Linux, Intel Macs).
+Python 3.12; the packages are about 320 MB to download. Run everything from the `analysis/` folder. `pypardiso` uses
+Intel MKL and runs on x86-64 only (Windows, Linux, Intel Macs).
 
 ```
 python -m venv .venv
@@ -27,9 +28,29 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Reproduce the results
+## Check the results without the solver
+
+The comparison table in [docs/fea.md](../docs/fea.md) comes straight from the committed result files. This needs only
+NumPy:
 
 ```
+python summary.py results PETG
+```
+
+The topology image needs NumPy and Matplotlib:
+
+```
+python topology/plot_topo.py ../docs/images/topology-optimisation.png topology/results/to_2850.npz topology/results/to_2450.npz
+```
+
+## Reproduce the results
+
+Create the `fields/` folder first: `fea_arm.py` writes the field files there at the end of a run and does not create
+the folder.
+
+```
+mkdir fields
+
 # FEA of one arm: mesh size 0.6 mm, results and fields for the images
 python fea_arm.py models/arm-v4.step v4 0.6 results/res_v4.json fields/fields_v4.npz
 python fea_arm.py models/arm-v1-baseline.step v1-baseline 0.6 results/res_v1-baseline.json fields/fields_v1-baseline.npz
@@ -44,7 +65,7 @@ python topology/topo_arm.py 2450 topology/results/to_2450.npz
 python topology/plot_topo.py ../docs/images/topology-optimisation.png topology/results/to_2850.npz topology/results/to_2450.npz
 ```
 
-Create the `fields/` folder first. Field files are large and not committed (see `.gitignore`).
+Field files are large and not committed (see `.gitignore`).
 
 | Run | Mesh | Time on a laptop |
 |---|---|---|

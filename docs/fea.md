@@ -1,8 +1,8 @@
 # FEA: method, results and limitations
 
 Every arm iteration was compared in the same finite-element model. The goal was not an absolute strength rating but a
-fair comparison: same loads, same supports, same mesh rules, same material. Scripts and result files:
-[analysis/](../analysis/README.md).
+fair comparison: same loads, same supports, same mesh rules, same material. All numbers on this page are simulated;
+no printed arm has been measured yet. Scripts and result files: [analysis/](../analysis/README.md).
 
 ## What was simulated
 
@@ -21,8 +21,9 @@ fair comparison: same loads, same supports, same mesh rules, same material. Scri
 
 - **Stiffness** is shown relative to the original design (v1). 1.78× stiffer means 1 − 1/1.78 = 44 % less
   deflection.
-- **Peak stress** is the 99.5th percentile of the von Mises stress in the span (from 2 mm outboard of the clamped area to
-  just before the motor seat). Single elements at the perfectly rigid clamp would otherwise dominate the maximum.
+- **Peak stress** here means the 99.5th percentile of the von Mises stress in the span (from 2 mm outboard of the
+  clamped area to just before the motor seat), not the maximum. Single elements at the perfectly rigid clamp would
+  otherwise dominate. The maxima are listed under [Limitations](#limitations).
 
 ## Results of all iterations
 
@@ -63,7 +64,8 @@ share one colour scale per load case.
 
 PETG reaches its tensile strength at roughly 40–50 MPa in solid, well-fused prints. At 5 N, the v4 arm reaches about
 9 MPa (99.5th percentile) and the baseline about 13 MPa. Since the model is linear, the force at which v4 would reach
-40 MPa is roughly four times higher.
+40 MPa is roughly four times higher. This leaves out the local peak at the rigid clamp, where the model already shows
+about 40 MPa at 5 N for both arms.
 
 Printed flat, the bending stress runs along the printed lines, not across the layer bonds, which are the weakest
 direction of an FDM part. This is a rough estimate, not a strength certificate.
@@ -77,7 +79,22 @@ direction of an FDM part. This is a rough estimate, not a strength certificate.
 - **Ideal supports.** The clamp plate is perfectly rigid. Screws, nuts and an acrylic plate give a little, which
   softens every arm by a similar amount.
 - **Mesh.** All arms use the same mesh rules, so the comparison is consistent. Absolute stresses at sharp corners
-  depend on the mesh, which is why the 99.5th percentile is reported.
+  depend on the mesh, which is why the 99.5th percentile is reported. A mesh refinement study is not included.
+- **Percentile, not maximum.** Local maxima improve less than the percentile, or not at all. From the result files,
+  in MPa:
 
-The **comparison** between the arms is reliable, because every arm shares the same assumptions. The absolute
-numbers are estimates. A printed test arm with a simple bend test by hand is the next check.
+  | Maximum von Mises stress | v1 | v4 | v4 / v1 |
+  |---|---|---|---|
+  | span, vertical | 13.9 | 10.1 | 0.73 |
+  | span, lateral | 5.1 | 4.7 | 0.93 |
+  | span, torsion | 2.9 | 3.1 | 1.07 |
+  | at the rigid clamp, vertical | 39.7 | 40.7 | 1.02 |
+  | at the rigid clamp, lateral | 24.3 | 44.0 | 1.81 |
+  | at the rigid clamp, torsion | 6.7 | 6.8 | 1.02 |
+
+  The clamp values come from an edge against a perfectly rigid support and depend on the mesh. They still show where
+  to look first on a printed arm: the corners where the members leave the clamp plate.
+
+The **stiffness comparison** between the arms is the most reliable result, because every arm shares the same
+assumptions and deflections depend little on local details. The stresses and the absolute numbers are estimates. A
+printed test arm with a simple bend test by hand is the next check.

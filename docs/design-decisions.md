@@ -65,7 +65,7 @@ material below it, so the result is printable without supports by construction, 
 - smooth spline outlines and two windows;
 - a separate height profile along the arm;
 - FDM rules:
-  - members at least 2.8 mm wide (six lines of a 0.4 mm nozzle);
+  - members at least 2.6 mm wide, about six lines of a 0.4 mm nozzle (measured on the STL);
   - the guard wall thickened from 0.7 to 1.2 mm;
   - R 1.5 mm fillets where the members meet the clamp plate and the motor seat;
   - R 0.4 mm on the top edges;
@@ -73,7 +73,8 @@ material below it, so the result is printable without supports by construction, 
 - the standoff notch widened to R 2.3 mm, which leaves 0.47 mm of clearance (interference check in the assembly:
   none).
 
-**3. Height profile tuned with FEA.** Five profiles were compared before the fillets were added:
+**3. Height profile tuned with FEA.** Five profiles were compared before the fillets were added (their models and
+result files are not in this repository):
 
 | Variant | Vertical | Lateral | Torsion | Volume |
 |---|---|---|---|---|
@@ -88,8 +89,9 @@ X node and drops to 3.2 mm at the motor seat, where the moment is small. The fil
 little stiffness: **1.78× / 1.65× / 1.34×**.
 
 **Trade-off.** v4 weighs 4.53 g instead of 3.95 g (+0.58 g per arm, +2.3 g per drone). About half of that is the
-thicker guard wall that FDM needs. In return, the arm bends 44 % less under the same load, and the peak stress drops
-by 32 % (vertical) and 35 % (lateral).
+thicker guard wall that FDM needs. In return, the arm bends 44 % less under the same load in the FEA, and the
+99.5th percentile of the stress in the span drops by 32 % (vertical) and 35 % (lateral). The local maxima do not all
+drop: see [fea.md](fea.md#limitations).
 
 ## Lessons
 

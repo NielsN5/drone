@@ -1,22 +1,12 @@
 # Drone
 
-**Same parts, stiffer arms: a small quadcopter frame, redesigned with topology optimisation and FEA for FDM
-printing.**
+**A small quadcopter with arms redesigned for FDM printing: topology optimisation, FEA and CAD, then printed, built
+and flown.**
 
-![CAD: Fusion 360](https://img.shields.io/badge/CAD-Fusion%20360-ff6b00?logo=autodesk&logoColor=white)
+[![CAD: Fusion 360](https://img.shields.io/badge/CAD-Fusion%20360-ff6b00?logo=autodesk&logoColor=white)](hardware/fusion)
 [![FEA: gmsh + scikit-fem](https://img.shields.io/badge/FEA-gmsh%20%2B%20scikit--fem-4c72b0)](analysis/README.md)
-![Betaflight](https://img.shields.io/badge/firmware-Betaflight-f2c500)
-![ExpressLRS](https://img.shields.io/badge/radio-ExpressLRS%20%28CRSF%29-6a1b9a)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Hardware: CC BY 4.0](https://img.shields.io/badge/hardware-CC%20BY%204.0-lightgrey)](LICENSE-hardware)
-
-This is a small Quad X drone with a 168 mm motor-to-motor diagonal. Starting from an existing frame design
-([credits](#credits)), I rebuilt the frame in Fusion 360. I then redesigned the arms over three iterations, ending with
-an arm that prints on any FDM printer in PETG without supports.
-
-- **1.78× stiffer** up and down, 1.65× sideways and 1.34× in torsion than the original arm, in the same material.
-- **32–35 % lower peak stress** under the vertical and lateral loads (about the same in torsion).
-- Every bought part fits unchanged.
 
 <p align="center">
   <img src="docs/images/build/drone-built.jpg" alt="The built drone with printed arms, props and battery" height="300">
@@ -24,80 +14,68 @@ an arm that prints on any FDM printer in PETG without supports.
   <img src="docs/images/drone-v4-iso.png" alt="The v4 frame in Fusion 360: two plates, four topology-optimised arms and standoffs" height="300">
 </p>
 
-<p align="center"><em>Left: the built drone with props and battery. Right: the v4 frame in Fusion 360: laser-cut bottom and top
-plate, four printed arms with an X node and two windows, M2 standoffs.</em></p>
+<p align="center"><em>Left: the built drone with v4 arms printed in PETG. Right: the v4 frame in Fusion 360.</em></p>
 
-## Contents
+**Problem.** The arm of the original frame ([credits](#credits)) is a flat 3.2 mm bar. It is easy to print but soft:
+in the FEA it bends 4.45 mm under 5 N at the motor. The new arm had to be stiffer, fit every bought part unchanged and
+print flat in PETG without supports.
 
-- [Highlights](#highlights)
-- [From the original arm to v4](#from-the-original-arm-to-v4)
-- [Results](#results)
-- [Built and tested](#built-and-tested)
-- [System overview](#system-overview)
-- [Specifications](#specifications)
-- [Build your own](#build-your-own)
-- [Repository structure](#repository-structure)
-- [Credits](#credits)
-- [Licence](#licence)
+**Approach.** Topology optimisation in which material can only grow up from the print bed, a clean CAD model of the
+result, and FEA of the same three load cases for every version.
 
-## Highlights
+**Result (simulated, same material).** The v4 arm is stiffer in all three load cases, for 15 % more mass:
 
-- **Support-free topology optimisation:** the design variable is the material height above the print bed, so the
-  optimised arm is printable without supports by construction.
-- **Compared with FEA:** the open-source pipeline (gmsh, scikit-fem, PARDISO) compares three load cases (vertical,
-  lateral, torsion) for every iteration and tuned the arm's height profile.
-- **Drop-in replacement:** same clamp plate, screws, motor seat, motor position and standoffs as the original arm. The
-  assembly has no interference, with 0.47 mm of clearance around the standoffs.
-- **Designed for FDM:**
-  - members at least 2.8 mm wide;
-  - a 1.2 mm motor guard instead of 0.7 mm;
-  - fillets at every junction;
-  - flat on the bed, no supports.
-- **Ready to print:** sliced Bambu Studio projects for the X1 Carbon and the H2D print all four arms in about 52 min
-  from 17 g of PETG.
-- **Fully documented:** CAD (STEP, Fusion 360), STL, DXF, wiring, Betaflight calibration and the full design history.
+| FEA, PETG, 5 N / 50 N·mm at the motor seat | v1 original design | **v4 FDM arm** |
+|---|---|---|
+| Deflection up/down | 4.45 mm | **2.50 mm** (1.78× stiffer) |
+| Deflection sideways | 0.46 mm | **0.28 mm** (1.65× stiffer) |
+| Twist | 1.98° | **1.47°** (1.34× stiffer) |
+| Stress in the span, vertical / lateral / torsion (99.5th percentile) | 100 % | **68 % / 65 % / 95 %** |
+| Mass per arm | 3.95 g | 4.53 g (+15 %) |
+
+These are FEA results, not measurements: the stiffness of a printed arm has not been tested yet. The stress figure
+leaves out the local peaks at the rigid clamp, where v4 is no better than v1, and worse sideways. Method and limits:
+[docs/fea.md](docs/fea.md).
+
+<p align="center"><img src="docs/images/fea/fea-vertical.png" alt="FEA, 5 N vertical: v1 original design and v4, coloured by von Mises stress" width="860"></p>
+
+## What I did
+
+- **CAD:** rebuilt the original frame in Fusion 360 as the reference, then designed v2, v3.1 and v4.
+- **Simulation:** topology optimisation and FEA of the arms: model, load cases, runs and evaluation.
+- **Hardware:** printed the arms, laser-cut the plates, soldered the electronics, assembled the drone and set up
+  Betaflight.
+- **Test:** flew it.
+
+The original frame (v1) and the electronics set-up are by Praneel Bhatnagar: see [Credits](#credits).
 
 ## From the original arm to v4
 
 <p align="center"><img src="docs/images/arm-iterations.png" alt="The four arm iterations side by side" width="900"></p>
 
-| Version | Idea | Outcome |
+| Version | Idea | Outcome (FEA) |
 |---|---|---|
 | **v1** original design | flat 3.2 mm bar | soft: 4.45 mm deflection at 5 N in PETG |
-| **v2** box arm | tapered thin-walled box | lighter and stiffer up and down, but weaker sideways (0.91×) |
-| **v3.1** Y-fork | two tines, closed cavity, 0.8 mm walls | balanced, but only printable in PA-CF |
+| **v2** box arm | tapered thin-walled box | lighter and stiffer up and down, but weaker sideways (0.91×): rejected |
+| **v3.1** Y-fork | two tines, closed cavity, 0.8 mm walls | balanced, but designed for PA-CF: rejected for PLA/PETG |
 | **v4** FDM arm | topology optimisation on a height field, then CAD and an FEA height sweep | 1.78× / 1.65× / 1.34× stiffer, prints flat in PETG |
 
 <a href="docs/images/topology-optimisation.png"><img src="docs/images/topology-optimisation.png" alt="Topology optimisation: material height seen from above" width="330" align="right"></a>
 
 **How v4 was made.**
-1. **Topology optimisation:** a voxel model of the arm's design space keeps material only where it carries load. It
-   uses SIMP and three load cases, and the constraint that material grows straight up from the bed. The result is two
-   members that cross in an X node, with two windows.
-2. **CAD:** the result became a clean Fusion 360 model with FDM wall widths.
-3. **FEA height sweep:** five height profiles were compared. The winner is 6 mm tall next to the clamp plate, where
-   the bending moment is largest, 4.6 mm at the X node and 3.2 mm at the motor.
+1. **Topology optimisation:** SIMP on a voxel model with three load cases. The design variable is the material height
+   above the print bed, so the result needs no supports by construction. It consists of two members that cross in an
+   X node, with two windows.
+2. **CAD:** the result became a clean Fusion 360 model with FDM wall widths: members at least 2.6 mm wide, a 1.2 mm
+   motor guard instead of 0.7 mm, fillets at the junctions, and 0.47 mm of clearance around the standoffs.
+3. **FEA height sweep:** five height profiles were compared. The chosen one is 6 mm tall next to the clamp plate,
+   where the bending moment is largest, 4.6 mm at the X node and 3.2 mm at the motor.
 
-The full story, including what was rejected and why: [docs/design-decisions.md](docs/design-decisions.md).
+**What I learned:** v2 looked like a win until I added the lateral load case, and walls of 0.7 to 0.8 mm that are fine
+in CAD are not practical with a 0.4 mm nozzle. The full story, including what was rejected and why:
+[docs/design-decisions.md](docs/design-decisions.md).
 
 <br clear="right">
-
-## Results
-
-FEA in PETG, with the same loads on every arm at the motor seat: 5 N vertical (thrust or a hard landing), 5 N lateral
-(crash) and 50 N·mm torsion. The arm is clamped at its root plate.
-
-| | v1 original design | **v4 FDM arm** |
-|---|---|---|
-| Deflection up/down | 4.45 mm | **2.50 mm** (1.78× stiffer) |
-| Deflection sideways | 0.46 mm | **0.28 mm** (1.65× stiffer) |
-| Twist | 1.98° | **1.47°** (1.34× stiffer) |
-| Peak stress (vertical / lateral) | 100 % | **68 % / 65 %** |
-| Mass per arm | 3.95 g | 4.53 g |
-
-<p align="center"><img src="docs/images/fea/fea-vertical.png" alt="FEA, 5 N vertical: v1 original design and v4, coloured by von Mises stress" width="860"></p>
-
-Method, all four iterations, the lateral and torsion images and the limitations: [docs/fea.md](docs/fea.md).
 
 ## Built and tested
 
@@ -116,31 +94,38 @@ Method, all four iterations, the lateral and torsion images and the limitations:
   </tr>
 </table>
 
-Set-up steps: [docs/betaflight-setup.md](docs/betaflight-setup.md).
+The build uses v4 arms in PETG on laser-cut acrylic plates of the original design, without the lightening windows of the
+v4 plates. The white tape only holds the motor cables.
 
-**Flight test in the park:**
+**Flight test in the park:** the drone flew under control and landed, and the arms were undamaged.
 
 https://github.com/user-attachments/assets/6dfedc7e-07e1-4577-b737-1140594eed0a
 
-## System overview
+## Reproduce the analysis
 
-```mermaid
-flowchart LR
-  LIPO["LiPo 2–4S, XT30"] --> AIO
-  CAP["470 µF capacitor"] --- AIO
-  subgraph AIO["GEPRC TAKER G435A AIO"]
-    FC["STM32G473 FC + ICM42688P IMU"] -- "DShot600" --> ESC["4-in-1 ESC"]
-  end
-  ESC -- "3 phases each" --> MOT["4 brushless motors"]
-  RX["Happymodel ELRS EP2"] -- "CRSF on UART2" --> FC
-  RADIO["Radio transmitter"] -. "ExpressLRS" .-> RX
-  FC -- "USB-C" --> PC["Betaflight Configurator"]
+Recompute the comparison table from the committed result files (needs only Python and NumPy, takes a second):
+
+```
+python analysis/summary.py analysis/results PETG
 ```
 
-Pads, soldering and first power-up: [electronics/wiring.md](electronics/wiring.md).
-Calibration in Betaflight: [docs/betaflight-setup.md](docs/betaflight-setup.md).
+The full FEA (6 to 15 min per arm) and the topology optimisation (25 min) run on open-source packages. Set-up and
+commands: [analysis/README.md](analysis/README.md).
 
-## Specifications
+## Build your own
+
+1. **Print** the arms and **cut** the plates: [hardware/print-settings.md](hardware/print-settings.md). Bambu Studio
+   projects for the X1 Carbon and the H2D print all four arms in about 52 min from 17 g of PETG (slicer estimate).
+2. **Gather** the bought parts: [hardware/bom.md](hardware/bom.md).
+3. **Assemble** the frame: [docs/assembly.md](docs/assembly.md).
+4. **Solder** the battery lead, motors and receiver (with block diagram): [electronics/wiring.md](electronics/wiring.md).
+5. **Set up** Betaflight with the props off: [docs/betaflight-setup.md](docs/betaflight-setup.md).
+
+> **Safety:** props off for the whole set-up, first power-up through a smoke stopper or fuse, and charge LiPos only
+> with a proper charger in a fire-safe bag.
+
+<details>
+<summary><b>Specifications</b></summary>
 
 | | |
 |---|---|
@@ -156,18 +141,10 @@ Calibration in Betaflight: [docs/betaflight-setup.md](docs/betaflight-setup.md).
 | Firmware | Betaflight, DShot600, Quad X |
 | Fasteners | M2 throughout: 16 × M2 × 10, 4 × M2 × 20 countersunk, 12 nuts |
 
-## Build your own
+</details>
 
-1. **Print** the arms and **cut** the plates: [hardware/print-settings.md](hardware/print-settings.md).
-2. **Gather** the bought parts: [hardware/bom.md](hardware/bom.md).
-3. **Assemble** the frame: [docs/assembly.md](docs/assembly.md).
-4. **Solder** the battery lead, motors and receiver: [electronics/wiring.md](electronics/wiring.md).
-5. **Set up** Betaflight with the props off: [docs/betaflight-setup.md](docs/betaflight-setup.md).
-
-> **Safety:** props off for the whole set-up, first power-up through a smoke stopper or fuse, and charge LiPos only
-> with a proper charger in a fire-safe bag.
-
-## Repository structure
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```
 hardware/
@@ -180,7 +157,7 @@ hardware/
   print-settings.md  print and laser settings
   bom.md             bill of materials
 electronics/
-  wiring.md          pads, connections, soldering, first power-up
+  wiring.md          block diagram, pads, soldering, first power-up
 docs/
   design-decisions.md  from the original arm to v4, and lessons learned
   fea.md             FEA method, results of all iterations, limitations
@@ -193,6 +170,8 @@ analysis/
   topology/          support-free topology optimisation
   models/, results/  STEP inputs and result files of every arm
 ```
+
+</details>
 
 ## Credits
 
